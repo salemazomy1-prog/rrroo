@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المهمة الختامية | منصة مسار</title>
+
+  <style>
+    :root{
+      --navy:#16365c;
+      --navy-dark:#0f2743;
+      --green:#2f8f5b;
+      --green-dark:#25744a;
+      --bg:#f3f5f9;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --border:#e5e7eb;
+      --soft:#eef3f8;
+      --shadow:0 12px 30px rgba(15,39,67,0.08);
+      --radius:18px;
+    }
+
+    *{box-sizing:border-box}
+
+    body{
+      margin:0;
+      font-family:"Tahoma","Arial",sans-serif;
+      background:var(--bg);
+      color:#1f2937;
+      line-height:1.8;
+    }
+
+    a{text-decoration:none;color:inherit}
+
+    /* ===== Header ===== */
+    .topbar{
+      background:#fff;
+      border-bottom:1px solid var(--border);
+      position:sticky;
+      top:0;
+      z-index:100;
+    }
+
+    .container{
+      width:min(1100px, calc(100% - 32px));
+      margin:auto;
+    }
+
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+      min-height:76px;
+    }
+
+    .logo{
+      font-size:32px;
+      font-weight:700;
+      color:var(--navy);
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .logo small{
+      display:block;
+      font-size:12px;
+      color:var(--muted);
+      margin-top:-10px;
+      font-weight:400;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:22px;
+      flex-wrap:wrap;
+      color:#2d3748;
+      font-weight:600;
+    }
+
+    .nav-actions{
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+
+    .btn{
+      border:none;
+      border-radius:10px;
+      padding:11px 18px;
+      font-size:15px;
+      cursor:pointer;
+      font-weight:700;
+      transition:.2s ease;
+    }
+
+    .btn-primary{
+      background:var(--green);
+      color:#fff;
+    }
+
+    .btn-primary:hover{
+      background:var(--green-dark);
+    }
+
+    .btn-light{
+      background:#edf1f6;
+      color:#334155;
+    }
+
+    .btn-light:hover{
+      background:#e3e9f1;
+    }
+
+    /* ===== Page Intro ===== */
+    .page-wrap{
+      padding:28px 0 60px;
+    }
+
+    .hero{
+      background:linear-gradient(135deg,var(--navy) 0%, #1f5f64 45%, var(--green) 100%);
+      color:#fff;
+      border-radius:24px;
+      padding:28px;
+      box-shadow:var(--shadow);
+      margin-bottom:22px;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.15fr .85fr;
+      gap:20px;
+      align-items:center;
+    }
+
+    .hero-badge{
+      display:inline-block;
+      padding:6px 14px;
+      border-radius:999px;
+      background:rgba(255,255,255,.15);
+      font-size:13px;
+      margin-bottom:12px;
+    }
+
+    .hero h1{
+      margin:0 0 8px;
+      font-size:34px;
+      line-height:1.4;
+    }
+
+    .hero p{
+      margin:0;
+      font-size:17px;
+      color:#eef6ff;
+    }
+
+    .hero-side{
+      background:rgba(255,255,255,.12);
+      border:1px solid rgba(255,255,255,.2);
+      border-radius:18px;
+      padding:18px;
+      backdrop-filter: blur(4px);
+    }
+
+    .hero-side h3{
+      margin:0 0 10px;
+      font-size:18px;
+    }
+
+    .hero-side ul{
+      margin:0;
+      padding:0 18px 0 0;
+      color:#f7fbff;
+      font-size:14px;
+    }
+
+    /* ===== Notice ===== */
+    .notice{
+      background:#fff;
+      border:1px solid #dbe4ef;
+      border-right:5px solid var(--green);
+      border-radius:16px;
+      padding:16px 18px;
+      margin-bottom:20px;
+      box-shadow:0 8px 20px rgba(15,39,67,0.04);
+    }
+
+    .notice strong{
+      color:var(--navy-dark);
+    }
+
+    /* ===== fixed quick button ===== */
+    .floating-card-btn{
+      position:fixed;
+      left:18px;
+      bottom:18px;
+      z-index:120;
+      background:var(--navy);
+      color:#fff;
+      border:none;
+      border-radius:999px;
+      padding:14px 18px;
+      box-shadow:0 14px 28px rgba(15,39,67,.25);
+      cursor:pointer;
+      font-size:15px;
+      font-weight:700;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .floating-card-btn:hover{
+      background:var(--navy-dark);
+    }
+
+    .floating-card-btn .icon{
+      width:34px;
+      height:34px;
+      display:grid;
+      place-items:center;
+      border-radius:50%;
+      background:rgba(255,255,255,.14);
+      font-size:18px;
+    }
+
+    /* ===== Top summary cards ===== */
+    .summary-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr 1fr;
+      gap:16px;
+      margin-bottom:20px;
+    }
+
+    .mini-card{
+      background:var(--card);
+      border-radius:16px;
+      padding:18px;
+      box-shadow:0 8px 20px rgba(15,39,67,0.05);
+      border:1px solid var(--border);
+    }
+
+    .mini-card h4{
+      margin:0 0 6px;
+      color:var(--navy);
+      font-size:16px;
+    }
+
+    .mini-card p{
+      margin:0;
+      font-size:14px;
+      color:var(--muted);
+    }
+
+    /* ===== Form layout ===== */
+    .task-layout{
+      display:grid;
+      grid-template-columns:1fr 300px;
+      gap:20px;
+      align-items:start;
+    }
+
+    .main-content{
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+    }
+
+    .sidebar{
+      position:sticky;
+      top:94px;
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+    }
+
+    .side-card{
+      background:#fff;
+      border-radius:16px;
+      padding:18px;
+      border:1px solid var(--border);
+      box-shadow:0 8px 20px rgba(15,39,67,0.05);
+    }
+
+    .side-card h4{
+      margin:0 0 10px;
+      color:var(--navy);
+      font-size:17px;
+    }
+
+    .side-card ul{
+      margin:0;
+      padding:0 18px 0 0;
+      color:#475569;
+      font-size:14px;
+    }
+
+    .progress{
+      height:10px;
+      background:#e8edf3;
+      border-radius:999px;
+      overflow:hidden;
+      margin-top:10px;
+    }
+
+    .progress span{
+      display:block;
+      height:100%;
+      width:40%;
+      background:linear-gradient(90deg,var(--green),#53b47b);
+    }
+
+    .section-card{
+      background:#fff;
+      border:1px solid var(--border);
+      border-radius:20px;
+      padding:22px;
+      box-shadow:0 10px 24px rgba(15,39,67,0.05);
+    }
+
+    .section-top{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:16px;
+      flex-wrap:wrap;
+      margin-bottom:10px;
+    }
+
+    .section-title{
+      font-size:22px;
+      color:var(--navy);
+      margin:0;
+    }
+
+    .score-badge{
+      background:#edf6f0;
+      color:var(--green-dark);
+      border-radius:999px;
+      padding:6px 12px;
+      font-size:13px;
+      font-weight:700;
+    }
+
+    .section-desc{
+      margin:0 0 14px;
+      color:#374151;
+      font-weight:700;
+    }
+
+    .hint{
+      background:#f6f9fc;
+      border:1px dashed #cdd8e6;
+      border-radius:14px;
+      padding:12px 14px;
+      font-size:14px;
+      color:#4b5563;
+      margin-bottom:14px;
+    }
+
+    .hint strong{
+      color:var(--navy);
+    }
+
+    textarea{
+      width:100%;
+      min-height:135px;
+      resize:vertical;
+      border-radius:14px;
+      border:1px solid #d8e0ea;
+      padding:14px;
+      font-family:inherit;
+      font-size:15px;
+      background:#fcfdff;
+      transition:.2s ease;
+    }
+
+    textarea:focus{
+      outline:none;
+      border-color:#9ec5af;
+      box-shadow:0 0 0 3px rgba(47,143,91,0.12);
+      background:#fff;
+    }
+
+    .char-note{
+      text-align:left;
+      font-size:12px;
+      color:#64748b;
+      margin-top:6px;
+    }
+
+    /* ===== Footer buttons ===== */
+    .form-actions{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      justify-content:flex-start;
+      margin-top:10px;
+    }
+
+    /* ===== Modal ===== */
+    .modal-overlay{
+      position:fixed;
+      inset:0;
+      background:rgba(15,39,67,.55);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      z-index:200;
+      padding:20px;
+    }
+
+    .modal-overlay.active{
+      display:flex;
+    }
+
+    .modal{
+      width:min(900px, 100%);
+      max-height:88vh;
+      overflow:auto;
+      background:#fff;
+      border-radius:22px;
+      box-shadow:0 18px 40px rgba(0,0,0,.18);
+      animation:fadeUp .18s ease;
+      border:1px solid #dce4ee;
+    }
+
+    @keyframes fadeUp{
+      from{transform:translateY(12px); opacity:0}
+      to{transform:translateY(0); opacity:1}
+    }
+
+    .modal-head{
+      background:linear-gradient(135deg,var(--navy),var(--green));
+      color:#fff;
+      padding:20px 22px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      border-radius:22px 22px 0 0;
+    }
+
+    .modal-head h3{
+      margin:0;
+      font-size:24px;
+    }
+
+    .close-btn{
+      width:42px;
+      height:42px;
+      border:none;
+      border-radius:50%;
+      background:rgba(255,255,255,.18);
+      color:#fff;
+      font-size:20px;
+      cursor:pointer;
+      font-weight:700;
+    }
+
+    .modal-body{
+      padding:22px;
+    }
+
+    .data-block{
+      background:#fff;
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:18px;
+      margin-bottom:16px;
+    }
+
+    .data-block h4{
+      margin:0 0 10px;
+      color:var(--navy);
+      font-size:18px;
+    }
+
+    .data-block p{
+      margin:0;
+      color:#475569;
+    }
+
+    .bullet-list{
+      margin:0;
+      padding:0 18px 0 0;
+      color:#475569;
+    }
+
+    .source-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:14px;
+    }
+
+    .source-card{
+      background:#f8fbfd;
+      border:1px solid #dde7f0;
+      border-radius:14px;
+      padding:14px;
+    }
+
+    .source-card strong{
+      display:block;
+      color:var(--green-dark);
+      margin-bottom:8px;
+      font-size:15px;
+    }
+
+    .source-card ul{
+      margin:0;
+      padding:0 18px 0 0;
+      font-size:14px;
+      color:#475569;
+    }
+
+    .modal-note{
+      background:#eef5f0;
+      border:1px solid #d9eadf;
+      border-radius:14px;
+      padding:14px;
+      color:#355b45;
+      font-size:14px;
+    }
+
+    /* ===== footer ===== */
+    .footer{
+      background:var(--navy-dark);
+      color:#fff;
+      margin-top:50px;
+      padding:28px 0;
+    }
+
+    .footer p{
+      margin:0;
+      text-align:center;
+      color:#d7e2ef;
+      font-size:14px;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 980px){
+      .hero-grid,
+      .task-layout,
+      .summary-grid,
+      .source-grid{
+        grid-template-columns:1fr;
+      }
+
+      .sidebar{
+        position:static;
+      }
+    }
+
+    @media (max-width: 760px){
+      .nav{
+        flex-direction:column;
+        align-items:flex-start;
+        padding:10px 0 14px;
+      }
+
+      .nav-links{
+        gap:14px;
+      }
+
+      .hero h1{
+        font-size:28px;
+      }
+
+      .floating-card-btn{
+        left:12px;
+        right:12px;
+        bottom:12px;
+        justify-content:center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="topbar">
+    <div class="container nav">
+      <div class="logo">
+        <div>
+          مسار
+          <small>لكل باحث طريقه</small>
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <a href="#">الرئيسية</a>
+        <a href="#">عن المنصة</a>
+        <a href="#">التعليمات</a>
+        <a href="#">المحتوى</a>
+        <a href="#">المكتبة</a>
+        <a href="#">المراجع</a>
+        <a href="#">من نحن</a>
+        <a href="#">اتصل بنا</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-light">دخول</button>
+        <button class="btn btn-primary">إنشاء حساب</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <div class="container">
+
+      <!-- Hero -->
+      <section class="hero">
+        <div class="hero-grid">
+          <div>
+            <span class="hero-badge">المستوى المتقدم • المهمة الختامية</span>
+            <h1>إعداد بحث مصغر</h1>
+            <p>
+              بعد الانتهاء من الاختبار البعدي، يتبقى عليك تنفيذ هذه المهمة الختامية.
+              سيتم تقييمها بالذكاء الاصطناعي، وتدخل نتيجتها ضمن النتيجة النهائية للمستوى.
+            </p>
+          </div>
+
+          <div class="hero-side">
+            <h3>ملخص سريع</h3>
+            <ul>
+              <li>الموضوع محدد من المنصة لتقليل التشتت.</li>
+              <li>المهمة تقيس المهارات البحثية السبع.</li>
+              <li>يمكنك فتح بطاقة البيانات في أي وقت أثناء الإجابة.</li>
+              <li>احرص على ترابط جميع الأقسام مع الموضوع نفسه.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Notice -->
+      <div class="notice">
+        <strong>تنبيه:</strong>
+        لن تظهر النتيجة النهائية أو الشهادة إلا بعد إرسال المهمة الختامية وتقييمها.
+      </div>
+
+      <!-- Summary cards -->
+      <section class="summary-grid">
+        <div class="mini-card">
+          <h4>الموضوع المحدد</h4>
+          <p>أثر التعلم الإلكتروني على التحصيل الدراسي لدى طلاب المرحلة الثانوية</p>
+        </div>
+        <div class="mini-card">
+          <h4>وزن المهمة</h4>
+          <p>تدخل المهمة بنسبة 40% من النتيجة النهائية للمستوى المتقدم.</p>
+        </div>
+        <div class="mini-card">
+          <h4>آلية النجاح</h4>
+          <p>تحتاج إلى اجتياز الاختبار والمهمة معًا للحصول على الشهادة.</p>
+        </div>
+      </section>
+
+      <!-- Main layout -->
+      <section class="task-layout">
+
+        <!-- Main form -->
+        <div class="main-content">
+
+          <div class="section-card">
+            <div class="section-top">
+              <h2 class="section-title">تعليمات عامة</h2>
+            </div>
+            <p class="section-desc">
+              أجب عن الأقسام التالية اعتمادًا على الموضوع المحدد من المنصة.
+            </p>
+            <div class="hint">
+              <strong>توجيه:</strong>
+              اجعل جميع الإجابات مترابطة، وتخدم الموضوع نفسه، وتجنب الإجابات العامة أو الخارجة عن السياق.
+            </div>
+          </div>
+
+          <div class="section-card">
+            <div class="section-top">
+              <h2 class="section-title">1. عنوان البحث</h2>
+              <span class="score-badge">10 درجات</span>
+            </div>
+            <p class="section-desc">اكتب عنوانًا بحثيًا واضحًا ودقيقًا.</p>
+            <div class="hint">
+              <strong>توجيه مختصر:</strong>
+              يُفضل أن يوضح العنوان العلاقة بين التعلم الإلكتروني والتحصيل الدراسي والفئة المستهدفة.
+            </div>
+            <textarea placeholder="اكتب عنوان البحث هنا..."></textarea>
+            <div class="char-note">إجابة مختصرة ومباشرة.</div>
+          </div>
+
+          <div class="section-card">
+            <div class="section-top">
+              <h2 class="section-title">2. مشكلة البحث</h2>
+              <span class="score-badge">15 درجة</span>
+            </div>
+            <p class="section-desc">صغ مشكلة بحث محددة وقابلة للدراسة.</p>
+            <div class="hint">
+              <strong>توجيه مختصر:</strong>
+              ركّز على الظاهرة المرتبطة بالتحصيل الدراسي في سياق استخدام التعلم الإلكتروني لدى طلاب المرحلة الثانوية.
+            </div>
+            <textarea placeholder="اكتب مشكلة البحث هنا..."></textarea>
+            <div class="char-note">يفضل من 3 إلى 5 أسطر.</div>
+          </div>
+
+          <div class="section-card">
+            <div class="section-top">
+              <h2 class="section-title">3. المنهج البحثي</h2>
+              <span class="score-badge">15 درجة</span>
+            </div>
+            <p class="section-desc">حدد المنهج البحثي المناسب، واذكر سبب اختياره.</p>
+            <div class="hint">
+              <strong>توجيه مختصر:</strong>
+              اربط اختيار المنهج بطبيعة العلاقة بين التعلم الإلكتروني والتحصيل الدراسي وبإمكانية التطبيق الواقعي.
+            </div>
+            <textarea placeholder="اكتب المنهج البحثي وسبب اختياره..."></textarea>
+            <div class="char-note">يفضل من 2 إلى 4 أسطر.</div>
+          </div>
+
+          <div class="section-card">
+            <div class="section-top">
+              <h2 class="section-title">4. أسئلة البحث أو الفرضيات</h2>
+              <span class="score-badge">15 درجة</span>
+            </div>
+            <p class="section-desc">اكتب سؤالين بحثيين أو فرضية واحدة مناسبة.</p>
+            <div class="hint">
+              <strong>توجيه مختصر:</strong>
+              اجعل الصياغة مرتبطة بالمتغيرات الرئيسة في الموضوع وقابلة للفحص.
+            </div>
+            <textarea placeholder="اكتب أسئلة البحث أو الفرضية هنا..."></textarea>
+            <div class="char-note">اختر أحد المسارين: سؤالان بحثيان أو فرضية واحدة.</div>
+          </div>
+
+          <div class="section-card">
+            <div class="section-top">
+              <h2 class="section-title">5. التوثيق الأكاديمي</h2>
+              <span class="score-badge">15 درجة</span>
+            </div>
+            <p class="section-desc">وثّق مصدرين من المصادر المعطاة وفق APA، واكتب مثالًا لتوثيق داخل المتن.</p>
+            <div class="hint">
+              <strong>توجيه مختصر:</strong>
+              تأكد من ترتيب عناصر المرجع، وكتابة السنة بشكل صحيح، وتوافق التوثيق داخل المتن مع قائمة المراجع.
+            </div>
+            <textarea placeholder="اكتب المرجعين وفق APA مع مثال توثيق داخل المتن..."></textarea>
+            <div class="char-note">يمكنك الرجوع إلى بطاقة البيانات لعرض بيانات المصادر.</div>
+          </div>
+
+          <div class="section-card">
+            <div class="section-top">
+              <h2 class="section-title">6. أداة البحث</h2>
+              <span class="score-badge">15 درجة</span>
+            </div>
+            <p class="section-desc">اقترح أداة بحث مناسبة، مع سبب اختيارها، وحدد محورين رئيسيين للأداة.</p>
+            <div class="hint">
+              <strong>توجيه مختصر:</strong>
+              اختر الأداة بناءً على نوع البيانات المطلوبة لدراسة التعلم الإلكتروني والتحصيل الدراسي.
+            </div>
+            <textarea placeholder="اكتب أداة البحث المناسبة مع السبب والمحورين..."></textarea>
+            <div class="char-note">مثال على المطلوب: أداة + سبب + محوران.</div>
+          </div>
+
+          <div class="section-card">
+            <div class="section-top">
+              <h2 class="section-title">7. إدارة المراجع</h2>
+              <span class="score-badge">10 درجات</span>
+            </div>
+            <p class="section-desc">حدد برنامجًا مناسبًا لإدارة المراجع، واذكر كيف ستنظم المصادر داخله.</p>
+            <div class="hint">
+              <strong>توجيه مختصر:</strong>
+              نظّم المراجع بما يخدم محاور الموضوع ويساعد على التوثيق وفق APA.
+            </div>
+            <textarea placeholder="اكتب اسم البرنامج وطريقة تنظيم المراجع..."></textarea>
+            <div class="char-note">يفضل ربط التنظيم بمحاور الموضوع.</div>
+          </div>
+
+          <div class="section-card">
+            <div class="section-top">
+              <h2 class="section-title">إرسال المهمة</h2>
+            </div>
+            <div class="hint">
+              <strong>قبل الإرسال:</strong>
+              تأكد أن جميع الأقسام مرتبطة بالموضوع المحدد، وأن الإجابات مترابطة ومكتوبة بصياغتك الخاصة.
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-light" type="button">حفظ كمسودة</button>
+              <button class="btn btn-primary" type="button">إرسال المهمة للتقييم</button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+          <div class="side-card">
+            <h4>تذكير بالموضوع</h4>
+            <p style="margin:0;color:#334155;font-weight:700;">
+              أثر التعلم الإلكتروني على التحصيل الدراسي لدى طلاب المرحلة الثانوية
+            </p>
+          </div>
+
+          <div class="side-card">
+            <h4>التقييم</h4>
+            <ul>
+              <li>الاختبار البعدي: 60%</li>
+              <li>المهمة الختامية: 40%</li>
+              <li>شرط الشهادة: اجتياز الاثنين</li>
+            </ul>
+          </div>
+
+          <div class="side-card">
+            <h4>تقدمك في المهمة</h4>
+            <p style="margin:0;color:var(--muted);font-size:14px;">
+              نموذج توضيحي بصري لمتابعة التقدم أثناء الحل.
+            </p>
+            <div class="progress">
+              <span></span>
+            </div>
+          </div>
+
+          <div class="side-card">
+            <h4>بطاقة البيانات</h4>
+            <p style="margin:0 0 12px;color:var(--muted);font-size:14px;">
+              يمكنك الرجوع إلى بطاقة الموضوع في أي وقت أثناء الإجابة.
+            </p>
+            <button class="btn btn-primary" type="button" id="openCardSide">عرض البطاقة</button>
+          </div>
+        </aside>
+
+      </section>
+    </div>
+  </main>
+
+  <!-- Floating quick button -->
+  <button class="floating-card-btn" id="openCardFloating" type="button">
+    <span class="icon">📋</span>
+    <span>بطاقة البيانات</span>
+  </button>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="cardModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <h3 id="modalTitle">بطاقة بيانات الموضوع</h3>
+        <button class="close-btn" id="closeCard" type="button">×</button>
+      </div>
+
+      <div class="modal-body">
+
+        <div class="data-block">
+          <h4>الموضوع المحدد</h4>
+          <p><strong>أثر التعلم الإلكتروني على التحصيل الدراسي لدى طلاب المرحلة الثانوية</strong></p>
+        </div>
+
+        <div class="data-block">
+          <h4>السياق العام</h4>
+          <p>
+            تستخدم بعض المدارس منصات تعلم إلكتروني لدعم تعلم الطلاب، مثل عرض الدروس ورفع الواجبات
+            وتقديم الاختبارات القصيرة ومتابعة الأداء. ومع ذلك، تظهر فروق في درجة استفادة الطلاب من هذه المنصات،
+            كما قد يختلف مستوى التحصيل الدراسي بين الطلاب الأكثر استخدامًا للتعلم الإلكتروني والطلاب الأقل استخدامًا له.
+          </p>
+        </div>
+
+        <div class="data-block">
+          <h4>الفئة والسياق التعليمي</h4>
+          <ul class="bullet-list">
+            <li>الفئة المستهدفة: طلاب المرحلة الثانوية.</li>
+            <li>السياق التعليمي: مدارس تستخدم منصات تعلم إلكتروني لدعم التعليم.</li>
+          </ul>
+        </div>
+
+        <div class="data-block">
+          <h4>مؤشرات يمكن الاستفادة منها</h4>
+          <ul class="bullet-list">
+            <li>انتظام الطالب في استخدام المنصة.</li>
+            <li>درجة تفاعله مع المحتوى الإلكتروني.</li>
+            <li>مستوى التحصيل الدراسي في المادة.</li>
+            <li>سهولة استخدام المنصة.</li>
+            <li>جودة المحتوى الرقمي.</li>
+            <li>توفر الدعم أو التوجيه من المعلم.</li>
+          </ul>
+        </div>
+
+        <div class="data-block">
+          <h4>نوع البيانات الممكنة</h4>
+          <ul class="bullet-list">
+            <li>درجات التحصيل الدراسي.</li>
+            <li>استبانة لقياس اتجاهات الطلاب.</li>
+            <li>اختبار قبلي وبعدي.</li>
+            <li>مقابلة قصيرة مع الطلاب أو المعلمين.</li>
+            <li>بيانات استخدام المنصة إن وجدت.</li>
+          </ul>
+        </div>
+
+        <div class="data-block">
+          <h4>بيانات المصادر المتاحة للتوثيق</h4>
+          <div class="source-grid">
+
+            <div class="source-card">
+              <strong>المصدر الأول</strong>
+              <ul>
+                <li>المؤلف: أحمد محمد سالم</li>
+                <li>السنة: 2021</li>
+                <li>العنوان: التعلم الإلكتروني وتطبيقاته في التعليم العام</li>
+                <li>جهة النشر: دار المعرفة التربوية</li>
+              </ul>
+            </div>
+
+            <div class="source-card">
+              <strong>المصدر الثاني</strong>
+              <ul>
+                <li>المؤلف: نورة عبد الله القحطاني</li>
+                <li>السنة: 2022</li>
+                <li>العنوان: أثر استخدام المنصات التعليمية على التحصيل الدراسي</li>
+                <li>اسم المجلة: المجلة العربية لتقنيات التعليم</li>
+                <li>المجلد: 15</li>
+                <li>العدد: 2</li>
+                <li>الصفحات: 45–68</li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="modal-note">
+          <strong>ملاحظة مهمة:</strong>
+          استخدم هذه البطاقة لفهم الموضوع وبناء إجاباتك، ولا تنسخ العبارات كما هي.
+          المطلوب هو توظيف البيانات في صياغة إجاباتك الخاصة داخل أقسام المهمة.
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© جميع الحقوق محفوظة لمنصة مسار</p>
+    </div>
+  </footer>
+
+  <script>
+    const modal = document.getElementById('cardModal');
+    const openFloating = document.getElementById('openCardFloating');
+    const openSide = document.getElementById('openCardSide');
+    const closeBtn = document.getElementById('closeCard');
+
+    function openModal(){
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(){
+      modal.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    openFloating.addEventListener('click', openModal);
+    openSide.addEventListener('click', openModal);
+    closeBtn.addEventListener('click', closeModal);
+
+    modal.addEventListener('click', function(e){
+      if(e.target === modal){
+        closeModal();
+      }
+    });
+
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape'){
+        closeModal();
+      }
+    });
+  </script>
+
+</body>
+</html>
